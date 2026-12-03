@@ -2,8 +2,74 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>U.L.T.R.O.N — Windows Neural OS Assistant | Overview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Primary SEO -->
+  <title>Ronz Ultron (U.L.T.R.O.N) — Windows Neural OS Voice & Vision AI Assistant</title>
+  <meta name="description" content="Ronz Ultron (U.L.T.R.O.N) by Ayan is a real-time voice, live screen vision, and Windows 10/11 desktop automation assistant powered by Google Gemini Multimodal Live API." />
+  <meta name="keywords" content="ronz ultron, ultron ronz, ronz-ultron, ron ultron, ultron, u.l.t.r.o.n, ultron ai, ultron windows assistant, neural os assistant, gemini live assistant, windows voice assistant, ayan ultron, ayanalirana84-wq ultron, desktop automation python" />
+  <meta name="author" content="Ayan" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow" />
+  <meta name="theme-color" content="#ff1e38" />
+  <link rel="canonical" href="https://ayanalirana84-wq.github.io/Ultron/" />
+
+  <!-- Open Graph (Social & Search Rich Previews) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ronz Ultron (U.L.T.R.O.N)" />
+  <meta property="og:title" content="Ronz Ultron (U.L.T.R.O.N) — Windows Neural OS Assistant" />
+  <meta property="og:description" content="Full-duplex voice, live vision, persistent memory, and 20+ Windows automation tools built with Python & Gemini Live API by Ayan." />
+  <meta property="og:url" content="https://ayanalirana84-wq.github.io/Ultron/" />
+  <meta property="og:image" content="https://ayanalirana84-wq.github.io/Ultron/Screenshot.png" />
+  <meta property="og:image:alt" content="Ronz Ultron Windows Neural OS HUD Interface" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ronz Ultron (U.L.T.R.O.N) — Windows Neural OS Assistant" />
+  <meta name="twitter:description" content="Real-time voice, vision, and Windows control powered by Gemini Live API. Created by Ayan." />
+  <meta name="twitter:image" content="https://ayanalirana84-wq.github.io/Ultron/Screenshot.png" />
+
+  <!-- Structured Data (JSON-LD) for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://ayanalirana84-wq.github.io/Ultron/#software",
+        "name": "Ronz Ultron",
+        "alternateName": ["U.L.T.R.O.N", "Ultron Ronz", "Ronz Ultron AI", "Windows Neural OS Assistant"],
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "1.0",
+        "description": "Ronz Ultron (U.L.T.R.O.N) is a Windows Neural OS assistant featuring full-duplex 16kHz/24kHz voice streaming, screen vision, persistent memory, and Windows system automation via Gemini Multimodal Live API.",
+        "url": "https://ayanalirana84-wq.github.io/Ultron/",
+        "codeRepository": "https://github.com/ayanalirana84-wq/Ultron",
+        "programmingLanguage": "Python",
+        "author": {
+          "@type": "Person",
+          "name": "Ayan",
+          "url": "https://github.com/ayanalirana84-wq"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://ayanalirana84-wq.github.io/Ultron/#website",
+        "name": "Ronz Ultron (U.L.T.R.O.N)",
+        "alternateName": ["Ronz Ultron", "Ultron Ronz", "U.L.T.R.O.N Overview"],
+        "url": "https://ayanalirana84-wq.github.io/Ultron/",
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --bg-dark: #06070b;
@@ -16,12 +82,14 @@
       --cyan: #00e5ff;
       --amber: #ffb300;
       --text-main: #e8ecf5;
-      --text-muted: #8a96b2;
-      --border: rgba(255, 30, 56, 0.24);
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-muted: #9aa6c4;
+      --border: rgba(255, 30, 56, 0.26);
+      --border-subtle: rgba(255, 255, 255, 0.09);
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -30,17 +98,19 @@
     html {
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
     }
 
     body {
       background:
-        radial-gradient(circle at 75% 18%, rgba(255, 30, 56, 0.13), transparent 42%),
-        radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.07), transparent 36%),
+        radial-gradient(circle at 75% 18%, rgba(255, 30, 56, 0.14), transparent 44%),
+        radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.08), transparent 38%),
         var(--bg-dark);
       color: var(--text-main);
       font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
       line-height: 1.6;
-      overflow-x: hidden;
+      overflow-x: clip;
+      min-height: 100dvh;
     }
 
     code, pre, .mono {
@@ -56,10 +126,18 @@
       text-decoration: underline;
     }
 
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
     .container {
+      width: 100%;
       max-width: 1140px;
       margin: 0 auto;
-      padding: 0 18px;
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
     }
 
     /* Top Bar */
@@ -68,7 +146,8 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(12px);
-      background: rgba(6, 7, 11, 0.88);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(6, 7, 11, 0.9);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -76,9 +155,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 60px;
+      min-height: 58px;
       padding: 8px 0;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -86,15 +165,17 @@
       align-items: center;
       gap: 8px;
       font-weight: 800;
-      letter-spacing: 1.4px;
+      letter-spacing: 1px;
       color: #fff;
-      font-size: 1rem;
+      font-size: clamp(0.92rem, 2.6vw, 1.05rem);
       white-space: nowrap;
+      min-width: 0;
     }
 
     .brand .diamond {
       color: var(--crimson);
       font-size: 1.15rem;
+      flex-shrink: 0;
     }
 
     .nav-links {
@@ -107,6 +188,7 @@
     .nav-links a {
       color: var(--text-muted);
       transition: color 0.2s;
+      white-space: nowrap;
     }
 
     .nav-links a:hover {
@@ -120,8 +202,8 @@
       justify-content: center;
       gap: 8px;
       padding: 10px 16px;
-      min-height: 40px;
-      border-radius: 8px;
+      min-height: 42px;
+      border-radius: 9px;
       font-weight: 700;
       font-size: 0.88rem;
       border: 1px solid transparent;
@@ -129,6 +211,7 @@
       transition: transform 0.15s, background 0.2s, border-color 0.2s;
       color: #fff;
       touch-action: manipulation;
+      text-align: center;
     }
 
     .btn:hover {
@@ -139,7 +222,7 @@
     .btn-primary {
       background: var(--crimson);
       border-color: var(--crimson-glow);
-      box-shadow: 0 0 24px rgba(255, 30, 56, 0.28);
+      box-shadow: 0 0 22px rgba(255, 30, 56, 0.26);
     }
 
     .btn-primary:hover {
@@ -159,14 +242,19 @@
 
     /* Hero */
     .hero {
-      padding: 40px 0 28px;
+      padding: 36px 0 24px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 28px;
+      grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.98fr);
+      gap: 24px;
       align-items: center;
+    }
+
+    .hero-copy,
+    .reactor-card {
+      min-width: 0;
     }
 
     .badge {
@@ -178,11 +266,12 @@
       background: rgba(255, 30, 56, 0.12);
       border: 1px solid var(--border);
       color: var(--crimson-glow);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
       margin-bottom: 12px;
+      max-width: 100%;
     }
 
     .dot {
@@ -195,11 +284,12 @@
     }
 
     h1 {
-      font-size: clamp(1.85rem, 5vw, 3.1rem);
+      font-size: clamp(1.75rem, 5.2vw, 3rem);
       line-height: 1.14;
       letter-spacing: -0.4px;
       margin-bottom: 12px;
       color: #fff;
+      overflow-wrap: anywhere;
     }
 
     h1 span {
@@ -208,16 +298,32 @@
 
     .hero-sub {
       color: var(--text-muted);
-      font-size: 0.98rem;
-      max-width: 600px;
-      margin-bottom: 20px;
+      font-size: clamp(0.92rem, 2.2vw, 1rem);
+      max-width: 620px;
+      margin-bottom: 18px;
+    }
+
+    .alias-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .alias-chip {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .clone-box {
@@ -228,25 +334,29 @@
       background: var(--bg-code);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      padding: 9px 12px;
-      max-width: 600px;
+      padding: 8px 10px 8px 12px;
+      max-width: 620px;
+      min-width: 0;
     }
 
     .clone-box code {
-      font-size: 0.8rem;
+      font-size: clamp(0.74rem, 2vw, 0.82rem);
       color: var(--cyan);
       overflow-x: auto;
       white-space: nowrap;
       -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-bottom: 2px;
     }
 
     .copy-btn {
       background: rgba(0, 229, 255, 0.12);
       color: var(--cyan);
       border: 1px solid rgba(0, 229, 255, 0.35);
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 6px 12px;
-      min-height: 32px;
+      min-height: 36px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
@@ -264,7 +374,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
     }
 
     .reactor-top {
@@ -290,7 +400,7 @@
 
     canvas#reactorCanvas {
       width: 100%;
-      height: 240px;
+      height: 230px;
       display: block;
       background: var(--bg-dark);
       border-radius: 10px;
@@ -317,16 +427,16 @@
       background: var(--bg-card);
       color: var(--text-muted);
       border: 1px solid var(--border-subtle);
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 6px 10px;
-      min-height: 32px;
+      min-height: 36px;
       font-size: 0.76rem;
       cursor: pointer;
       touch-action: manipulation;
     }
 
     .voice-pill.active {
-      background: rgba(255, 30, 56, 0.2);
+      background: rgba(255, 30, 56, 0.22);
       color: #fff;
       border-color: var(--crimson);
       font-weight: 700;
@@ -334,28 +444,29 @@
 
     /* Sections */
     section {
-      padding: 34px 0;
+      padding: 32px 0;
+      scroll-margin-top: 68px;
     }
 
     .sec-head {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .sec-head h2 {
-      font-size: clamp(1.3rem, 3.5vw, 1.6rem);
+      font-size: clamp(1.25rem, 3.6vw, 1.6rem);
       color: #fff;
       margin-bottom: 6px;
     }
 
     .sec-head p {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: clamp(0.88rem, 2.1vw, 0.94rem);
     }
 
     /* Media Showcase */
     .media-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
@@ -367,6 +478,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      min-width: 0;
     }
 
     .media-header {
@@ -379,7 +491,7 @@
     .media-title {
       font-weight: 700;
       color: #fff;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .media-tag {
@@ -391,6 +503,7 @@
       color: var(--cyan);
       border: 1px solid rgba(0, 229, 255, 0.3);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .media-tag.soon {
@@ -422,7 +535,7 @@
 
     .coming-soon-box {
       text-align: center;
-      padding: 20px 14px;
+      padding: 18px 14px;
       max-width: 360px;
     }
 
@@ -442,7 +555,7 @@
 
     .coming-soon-box h3 {
       color: #fff;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       margin-bottom: 6px;
     }
 
@@ -454,9 +567,9 @@
     /* Stats */
     .stats {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-      margin-top: 8px;
+      margin-top: 18px;
     }
 
     .stat {
@@ -464,10 +577,11 @@
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 14px;
+      min-width: 0;
     }
 
     .stat .num {
-      font-size: 1.3rem;
+      font-size: clamp(1.1rem, 2.6vw, 1.35rem);
       font-weight: 800;
       color: var(--crimson-glow);
     }
@@ -480,7 +594,7 @@
     /* Feature Grid */
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -490,6 +604,7 @@
       border-radius: 12px;
       padding: 18px;
       transition: border-color 0.2s, transform 0.2s;
+      min-width: 0;
     }
 
     .card:hover {
@@ -514,8 +629,9 @@
     /* Architecture & Setup */
     .two-col {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
+      align-items: start;
     }
 
     .steps {
@@ -532,6 +648,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 14px;
+      min-width: 0;
     }
 
     .step-num {
@@ -567,9 +684,10 @@
       padding: 14px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #d7e2f8;
       margin-top: 10px;
+      max-width: 100%;
     }
 
     pre:first-child {
@@ -598,7 +716,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: 999px;
       padding: 7px 14px;
-      min-height: 36px;
+      min-height: 38px;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
@@ -616,7 +734,7 @@
 
     .cmd-list {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
@@ -629,6 +747,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      min-width: 0;
+    }
+
+    .cmd-item > div {
+      min-width: 0;
     }
 
     .cmd-item.hidden {
@@ -638,6 +761,7 @@
     .cmd-text {
       font-size: 0.86rem;
       color: #fff;
+      overflow-wrap: anywhere;
     }
 
     .cmd-cat {
@@ -671,7 +795,7 @@
 
     footer {
       border-top: 1px solid var(--border-subtle);
-      padding: 20px 0 32px;
+      padding: 20px 0 calc(28px + env(safe-area-inset-bottom));
       margin-top: 20px;
       color: var(--text-muted);
       font-size: 0.85rem;
@@ -698,28 +822,28 @@
 
     @media (max-width: 560px) {
       .hero {
-        padding: 28px 0 22px;
+        padding: 24px 0 18px;
       }
 
       section {
-        padding: 26px 0;
+        padding: 24px 0;
       }
 
-      .btn {
-        flex: 1 1 auto;
-        font-size: 0.84rem;
-        padding: 10px 12px;
+      .hero-actions .btn {
+        flex: 1 1 calc(50% - 5px);
+        min-width: 130px;
+        font-size: 0.82rem;
+        padding: 9px 10px;
       }
 
-      .btn-primary[href*="github.com"] {
-        flex: 0 0 auto;
+      .nav-inner .btn-primary {
         padding: 8px 12px;
         font-size: 0.8rem;
         min-height: 36px;
       }
 
       canvas#reactorCanvas {
-        height: 205px;
+        height: 196px;
       }
 
       .stats {
@@ -730,14 +854,20 @@
         padding: 12px;
       }
 
-      .stat .num {
-        font-size: 1.12rem;
-      }
-
       .card,
       .step,
       .media-card {
         padding: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .btn,
+      .card {
+        transition: none;
       }
     }
   </style>
@@ -745,32 +875,39 @@
 <body>
   <header>
     <div class="container nav-inner">
-      <div class="brand">
-        <span class="diamond">◆</span>
-        <span>U.L.T.R.O.N</span>
-      </div>
-      <nav class="nav-links">
+      <a class="brand" href="#top" aria-label="Ronz Ultron Home">
+        <span class="diamond" aria-hidden="true">◆</span>
+        <span>RONZ ULTRON</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#showcase">Showcase</a>
         <a href="#features">Features</a>
         <a href="#setup">Setup</a>
         <a href="#commands">Commands</a>
         <a href="#safety">Safety</a>
       </nav>
-      <a class="btn btn-primary" href="https://github.com/ayanalirana84-wq/Ultron" target="_blank" rel="noopener">
+      <a class="btn btn-primary" href="https://github.com/ayanalirana84-wq/Ultron" target="_blank" rel="noopener noreferrer">
         GitHub
       </a>
     </div>
   </header>
 
-  <main>
+  <main id="top">
     <section class="hero">
       <div class="container hero-grid">
-        <div>
-          <div class="badge"><span class="dot"></span> Windows Neural OS Assistant</div>
-          <h1>Real-Time Voice, Vision & <span>Windows Control</span></h1>
+        <div class="hero-copy">
+          <div class="badge"><span class="dot" aria-hidden="true"></span> Ronz Ultron • Windows Neural OS Assistant</div>
+          <h1>Ronz Ultron: Voice, Vision & <span>Windows Control</span></h1>
           <p class="hero-sub">
-            <strong>U.L.T.R.O.N</strong> turns Windows 10/11 into a full-duplex voice- and vision-driven assistant powered by the Google Gemini Multimodal Live API. Built in two self-configuring Python files (<code>setup.py</code> & <code>ultron.py</code>) by <strong>Ayan</strong>.
+            <strong>Ronz Ultron</strong> (also known as <strong>U.L.T.R.O.N</strong> or <strong>Ultron Ronz</strong>) turns Windows 10/11 into a full-duplex voice- and vision-driven AI assistant powered by the Google Gemini Multimodal Live API. Built in two self-configuring Python files (<code>setup.py</code> & <code>ultron.py</code>) by <strong>Ayan</strong>.
           </p>
+          <div class="alias-strip" aria-label="Related search terms">
+            <span class="alias-chip">Ronz Ultron</span>
+            <span class="alias-chip">U.L.T.R.O.N</span>
+            <span class="alias-chip">Ultron Ronz</span>
+            <span class="alias-chip">Windows Neural OS</span>
+            <span class="alias-chip">Gemini Live AI</span>
+          </div>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#setup">Quick Setup Guide</a>
             <a class="btn btn-secondary" href="#showcase">Screenshot & Demo</a>
@@ -778,26 +915,26 @@
           </div>
           <div class="clone-box">
             <code>git clone https://github.com/ayanalirana84-wq/Ultron.git</code>
-            <button class="copy-btn" onclick="copyText('git clone https://github.com/ayanalirana84-wq/Ultron.git', this)">Copy</button>
+            <button type="button" class="copy-btn" onclick="copyText('git clone https://github.com/ayanalirana84-wq/Ultron.git', this)">Copy</button>
           </div>
         </div>
 
         <div class="reactor-card">
           <div class="reactor-top">
-            <span class="mono">REACTOR HUD PREVIEW</span>
+            <span class="mono">RONZ ULTRON HUD</span>
             <span class="status-pill mono" id="previewStatus">ONLINE // LISTENING</span>
           </div>
-          <canvas id="reactorCanvas" width="460" height="240"></canvas>
+          <canvas id="reactorCanvas" width="460" height="230" role="img" aria-label="Ronz Ultron interactive voice reactor visualizer"></canvas>
           <div class="reactor-controls">
-            <div class="voice-pills" id="voicePills">
-              <button class="voice-pill active" data-voice="Charon">Charon</button>
-              <button class="voice-pill" data-voice="Orus">Orus</button>
-              <button class="voice-pill" data-voice="Fenrir">Fenrir</button>
-              <button class="voice-pill" data-voice="Kore">Kore</button>
-              <button class="voice-pill" data-voice="Puck">Puck</button>
-              <button class="voice-pill" data-voice="Aoede">Aoede</button>
+            <div class="voice-pills" id="voicePills" role="group" aria-label="Select neural voice">
+              <button type="button" class="voice-pill active" data-voice="Charon">Charon</button>
+              <button type="button" class="voice-pill" data-voice="Orus">Orus</button>
+              <button type="button" class="voice-pill" data-voice="Fenrir">Fenrir</button>
+              <button type="button" class="voice-pill" data-voice="Kore">Kore</button>
+              <button type="button" class="voice-pill" data-voice="Puck">Puck</button>
+              <button type="button" class="voice-pill" data-voice="Aoede">Aoede</button>
             </div>
-            <button class="copy-btn" id="pulseBtn">Test Voice Pulse</button>
+            <button type="button" class="copy-btn" id="pulseBtn">Test Voice Pulse</button>
           </div>
         </div>
       </div>
@@ -828,7 +965,7 @@
     <section id="showcase">
       <div class="container">
         <div class="sec-head">
-          <h2>HUD Screenshot & Video Demo</h2>
+          <h2>Ronz Ultron HUD Screenshot & Video Demo</h2>
           <p>Displays <code>Screenshot.png</code> and <code>video.mp4</code> automatically when available in the repository, or shows <strong>COMING SOON</strong> until uploaded.</p>
         </div>
 
@@ -839,11 +976,11 @@
               <span class="media-tag soon" id="imgStatusTag">COMING SOON</span>
             </div>
             <div class="media-frame" id="imgFrame">
-              <img id="hudScreenshot" src="Screenshot.png" alt="U.L.T.R.O.N HUD Screenshot" style="display:none;" />
+              <img id="hudScreenshot" src="Screenshot.png" alt="Ronz Ultron U.L.T.R.O.N Windows HUD Screenshot" style="display:none;" />
               <div class="coming-soon-box" id="imgComingSoon">
                 <div class="coming-soon-badge">COMING SOON</div>
                 <h3>HUD Screenshot Coming Soon</h3>
-                <p>The live interface screenshot will appear here automatically once published.</p>
+                <p>The Ronz Ultron live interface screenshot will appear here automatically once published.</p>
               </div>
             </div>
           </div>
@@ -860,7 +997,7 @@
               <div class="coming-soon-box" id="vidComingSoon">
                 <div class="coming-soon-badge">COMING SOON</div>
                 <h3>Video Demo Coming Soon</h3>
-                <p>A live voice, vision, and Windows automation walkthrough video will appear here soon.</p>
+                <p>A live Ronz Ultron voice, vision, and Windows automation walkthrough video will appear here soon.</p>
               </div>
             </div>
           </div>
@@ -871,7 +1008,7 @@
     <section id="features">
       <div class="container">
         <div class="sec-head">
-          <h2>Core Capabilities</h2>
+          <h2>Ronz Ultron Core Capabilities</h2>
           <p>Designed for hands-free desktop control, coding workflows, diagnostics, and persistent recall.</p>
         </div>
         <div class="grid-3">
@@ -928,7 +1065,7 @@
             <li class="step">
               <div class="step-num">3</div>
               <div>
-                <strong>Launch U.L.T.R.O.N</strong>
+                <strong>Launch Ronz Ultron</strong>
                 <span>Start via <code>python ultron.py</code>, <code>Start_ULTRON.bat</code>, or your Desktop shortcut.</span>
               </div>
             </li>
@@ -954,45 +1091,45 @@ python ultron.py</code></pre>
           <h2>Example Voice & Text Commands</h2>
           <p>Filter commands by category and copy any prompt to test.</p>
         </div>
-        <div class="filters" id="cmdFilters">
-          <button class="filter-btn active" data-cat="all">All</button>
-          <button class="filter-btn" data-cat="hardware">Hardware & Telemetry</button>
-          <button class="filter-btn" data-cat="files">Files & Code</button>
-          <button class="filter-btn" data-cat="apps">Apps & Windows</button>
-          <button class="filter-btn" data-cat="assistant">Memory & Voice</button>
+        <div class="filters" id="cmdFilters" role="tablist" aria-label="Command categories">
+          <button type="button" class="filter-btn active" data-cat="all">All</button>
+          <button type="button" class="filter-btn" data-cat="hardware">Hardware & Telemetry</button>
+          <button type="button" class="filter-btn" data-cat="files">Files & Code</button>
+          <button type="button" class="filter-btn" data-cat="apps">Apps & Windows</button>
+          <button type="button" class="filter-btn" data-cat="assistant">Memory & Voice</button>
         </div>
         <div class="cmd-list" id="cmdList">
           <div class="cmd-item" data-cat="hardware">
             <div><span class="cmd-cat">Hardware & Telemetry</span><span class="cmd-text">"Set volume to 45% and check CPU and RAM usage."</span></div>
-            <button class="copy-btn" onclick="copyText('Set volume to 45% and check CPU and RAM usage.', this)">Copy</button>
+            <button type="button" class="copy-btn" onclick="copyText('Set volume to 45% and check CPU and RAM usage.', this)">Copy</button>
           </div>
           <div class="cmd-item" data-cat="hardware">
             <div><span class="cmd-cat">Hardware & Telemetry</span><span class="cmd-text">"Set screen brightness to 35% and show battery status."</span></div>
-            <button class="copy-btn" onclick="copyText('Set screen brightness to 35% and show battery status.', this)">Copy</button>
+            <button type="button" class="copy-btn" onclick="copyText('Set screen brightness to 35% and show battery status.', this)">Copy</button>
           </div>
           <div class="cmd-item" data-cat="files">
             <div><span class="cmd-cat">Files & Code</span><span class="cmd-text">"Create hello.py on my Desktop that prints system info and run it."</span></div>
-            <button class="copy-btn" onclick="copyText('Create hello.py on my Desktop that prints system info and run it.', this)">Copy</button>
+            <button type="button" class="copy-btn" onclick="copyText('Create hello.py on my Desktop that prints system info and run it.', this)">Copy</button>
           </div>
           <div class="cmd-item" data-cat="files">
             <div><span class="cmd-cat">Files & Code</span><span class="cmd-text">"Locate all PDF files in my Downloads folder."</span></div>
-            <button class="copy-btn" onclick="copyText('Locate all PDF files in my Downloads folder.', this)">Copy</button>
+            <button type="button" class="copy-btn" onclick="copyText('Locate all PDF files in my Downloads folder.', this)">Copy</button>
           </div>
           <div class="cmd-item" data-cat="apps">
             <div><span class="cmd-cat">Apps & Windows</span><span class="cmd-text">"Check if VS Code is installed and open it."</span></div>
-            <button class="copy-btn" onclick="copyText('Check if VS Code is installed and open it.', this)">Copy</button>
+            <button type="button" class="copy-btn" onclick="copyText('Check if VS Code is installed and open it.', this)">Copy</button>
           </div>
           <div class="cmd-item" data-cat="apps">
             <div><span class="cmd-cat">Apps & Windows</span><span class="cmd-text">"Dismiss any open popup dialog on the screen."</span></div>
-            <button class="copy-btn" onclick="copyText('Dismiss any open popup dialog on the screen.', this)">Copy</button>
+            <button type="button" class="copy-btn" onclick="copyText('Dismiss any open popup dialog on the screen.', this)">Copy</button>
           </div>
           <div class="cmd-item" data-cat="assistant">
             <div><span class="cmd-cat">Memory & Voice</span><span class="cmd-text">"Remember that my preferred voice is Fenrir."</span></div>
-            <button class="copy-btn" onclick="copyText('Remember that my preferred voice is Fenrir.', this)">Copy</button>
+            <button type="button" class="copy-btn" onclick="copyText('Remember that my preferred voice is Fenrir.', this)">Copy</button>
           </div>
           <div class="cmd-item" data-cat="assistant">
             <div><span class="cmd-cat">Memory & Voice</span><span class="cmd-text">"Switch your voice to Orus and enable live vision."</span></div>
-            <button class="copy-btn" onclick="copyText('Switch your voice to Orus and enable live vision.', this)">Copy</button>
+            <button type="button" class="copy-btn" onclick="copyText('Switch your voice to Orus and enable live vision.', this)">Copy</button>
           </div>
         </div>
       </div>
@@ -1003,7 +1140,7 @@ python ultron.py</code></pre>
         <div class="safety">
           <h3>⚠️ Safety & Security Note</h3>
           <ul>
-            <li>ULTRON has direct access to system-level actions including PowerShell/CMD, file operations, process termination, input/touch automation, and power commands.</li>
+            <li>Ronz Ultron (U.L.T.R.O.N) has direct access to system-level actions including PowerShell/CMD, file operations, process termination, input/touch automation, and power commands.</li>
           </ul>
         </div>
       </div>
@@ -1011,19 +1148,36 @@ python ultron.py</code></pre>
   </main>
 
   <footer>
-    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%;">
-      <span>◆ <strong>U.L.T.R.O.N</strong> — Created by <strong>Ayan</strong></span>
-      <a href="https://github.com/ayanalirana84-wq/Ultron" target="_blank" rel="noopener">github.com/ayanalirana84-wq/Ultron</a>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;width:100%;">
+      <span>◆ <strong>Ronz Ultron (U.L.T.R.O.N)</strong> — Created by <strong>Ayan</strong></span>
+      <a href="https://github.com/ayanalirana84-wq/Ultron" target="_blank" rel="noopener noreferrer">github.com/ayanalirana84-wq/Ultron</a>
     </div>
   </footer>
 
   <script>
     function copyText(text, btn) {
-      navigator.clipboard.writeText(text).then(() => {
+      const done = () => {
         const orig = btn.textContent;
         btn.textContent = "Copied";
         setTimeout(() => (btn.textContent = orig), 1400);
-      });
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      done();
     }
 
     // Screenshot.png availability check
@@ -1126,7 +1280,7 @@ python ultron.py</code></pre>
       });
     });
 
-    // Voice selector & reactor animation
+    // Voice selector & HiDPI reactor animation
     let activeVoice = "Charon";
     let energy = 0.25;
     let phase = 0;
@@ -1152,11 +1306,26 @@ python ultron.py</code></pre>
     const canvas = document.getElementById("reactorCanvas");
     const ctx = canvas.getContext("2d");
 
+    function resizeReactorCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = Math.max(240, Math.round(rect.width));
+      const cssH = Math.max(160, Math.round(rect.height));
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { w: cssW, h: cssH };
+    }
+
+    let viewSize = resizeReactorCanvas();
+    window.addEventListener("resize", () => {
+      viewSize = resizeReactorCanvas();
+    }, { passive: true });
+
     function drawReactor() {
-      const w = canvas.width;
-      const h = canvas.height;
+      const { w, h } = viewSize;
       const cx = w / 2;
-      const cy = h / 2;
+      const cy = h / 2 - 4;
       const br = Math.min(w, h) * 0.24;
 
       energy = energy * 0.94 + 0.14 * 0.06;
@@ -1206,14 +1375,14 @@ python ultron.py</code></pre>
       ctx.stroke();
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 13px Consolas, monospace";
+      ctx.font = "bold 12px Consolas, monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("ULTRON", cx, cy);
+      ctx.fillText("RONZ ULTRON", cx, cy);
 
-      ctx.fillStyle = "#8a96b2";
+      ctx.fillStyle = "#9aa6c4";
       ctx.font = "11px Consolas, monospace";
-      ctx.fillText("VOICE: " + activeVoice.toUpperCase() + "  //  ENERGY: " + Math.round(energy * 100) + "%", cx, h - 14);
+      ctx.fillText("VOICE: " + activeVoice.toUpperCase() + "  //  ENERGY: " + Math.round(energy * 100) + "%", cx, h - 12);
 
       requestAnimationFrame(drawReactor);
     }
