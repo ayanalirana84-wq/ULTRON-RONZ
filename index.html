@@ -339,7 +339,7 @@
       font-size: 0.95rem;
     }
 
-    /* Media Showcase (Screenshot.png & video.mp4) */
+    /* Media Showcase */
     .media-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -435,31 +435,6 @@
     .coming-soon-box p {
       color: var(--text-muted);
       font-size: 0.85rem;
-    }
-
-    .media-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .mini-btn {
-      background: var(--bg-panel);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .mini-btn:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
     }
 
     /* Stats */
@@ -784,38 +759,29 @@
       <div class="container">
         <div class="sec-head">
           <h2>HUD Screenshot & Video Demo</h2>
-          <p>Automatically displays <code>Screenshot.png</code> and <code>video.mp4</code> when present in the repository—or shows <strong>COMING SOON</strong> until uploaded.</p>
+          <p>Displays <code>Screenshot.png</code> and <code>video.mp4</code> automatically when available in the repository, or shows <strong>COMING SOON</strong> until uploaded.</p>
         </div>
 
         <div class="media-grid">
-          <!-- Screenshot Card -->
           <div class="media-card">
             <div class="media-header">
-              <span class="media-title mono">Screenshot.png</span>
-              <span class="media-tag soon" id="imgStatusTag">CHECKING...</span>
+              <span class="media-title mono">HUD Screenshot</span>
+              <span class="media-tag soon" id="imgStatusTag">COMING SOON</span>
             </div>
             <div class="media-frame" id="imgFrame">
               <img id="hudScreenshot" src="Screenshot.png" alt="U.L.T.R.O.N HUD Screenshot" style="display:none;" />
               <div class="coming-soon-box" id="imgComingSoon">
                 <div class="coming-soon-badge">COMING SOON</div>
                 <h3>HUD Screenshot Coming Soon</h3>
-                <p>Upload <code>Screenshot.png</code> to the repository root to display the live interface here automatically.</p>
-              </div>
-            </div>
-            <div class="media-actions">
-              <span id="imgCaption">Looking for Screenshot.png</span>
-              <div style="display:flex;gap:6px;">
-                <input type="file" id="localImgInput" accept="image/*" style="display:none;" />
-                <button class="mini-btn" id="recheckImgBtn">Recheck</button>
+                <p>The live interface screenshot will appear here automatically once published.</p>
               </div>
             </div>
           </div>
 
-          <!-- Video Demo Card -->
           <div class="media-card">
             <div class="media-header">
-              <span class="media-title mono">video.mp4</span>
-              <span class="media-tag soon" id="vidStatusTag">CHECKING...</span>
+              <span class="media-title mono">Video Demo</span>
+              <span class="media-tag soon" id="vidStatusTag">COMING SOON</span>
             </div>
             <div class="media-frame" id="vidFrame">
               <video id="demoVideo" controls playsinline preload="metadata" style="display:none;">
@@ -824,13 +790,7 @@
               <div class="coming-soon-box" id="vidComingSoon">
                 <div class="coming-soon-badge">COMING SOON</div>
                 <h3>Video Demo Coming Soon</h3>
-              </div>
-            </div>
-            <div class="media-actions">
-              <span id="vidCaption">Looking for video.mp4</span>
-              <div style="display:flex;gap:6px;">
-                <input type="file" id="localVidInput" accept="video/mp4,video/*" style="display:none;" />
-                <button class="mini-btn" id="recheckVidBtn">Recheck</button>
+                <p>A live voice, vision, and Windows automation walkthrough video will appear here soon.</p>
               </div>
             </div>
           </div>
@@ -998,19 +958,16 @@ python ultron.py</code></pre>
       });
     }
 
-    // Screenshot.png availability check + local preview
+    // Screenshot.png availability check
     const hudImg = document.getElementById("hudScreenshot");
     const imgSoon = document.getElementById("imgComingSoon");
     const imgTag = document.getElementById("imgStatusTag");
-    const imgCap = document.getElementById("imgCaption");
-    const localImgInput = document.getElementById("localImgInput");
 
-    function showScreenshotAvailable(srcLabel) {
+    function showScreenshotAvailable() {
       hudImg.style.display = "block";
       imgSoon.style.display = "none";
       imgTag.textContent = "LIVE";
       imgTag.classList.remove("soon");
-      imgCap.textContent = srcLabel || "Showing Screenshot.png";
     }
 
     function showScreenshotComingSoon() {
@@ -1019,17 +976,14 @@ python ultron.py</code></pre>
       imgSoon.style.display = "block";
       imgTag.textContent = "COMING SOON";
       imgTag.classList.add("soon");
-      imgCap.textContent = "Screenshot.png not found — showing COMING SOON";
     }
 
     function checkRemoteScreenshot() {
-      imgTag.textContent = "CHECKING...";
-      imgTag.classList.add("soon");
       const probe = new Image();
       const bust = (window.location.protocol === "file:" ? "" : "?t=" + Date.now());
       probe.onload = () => {
         hudImg.src = "Screenshot.png" + bust;
-        showScreenshotAvailable("Showing Screenshot.png");
+        showScreenshotAvailable();
       };
       probe.onerror = () => {
         showScreenshotComingSoon();
@@ -1037,32 +991,19 @@ python ultron.py</code></pre>
       probe.src = "Screenshot.png" + bust;
     }
 
-    document.getElementById("pickImgBtn").addEventListener("click", () => localImgInput.click());
-    document.getElementById("recheckImgBtn").addEventListener("click", checkRemoteScreenshot);
-    localImgInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      hudImg.src = url;
-      showScreenshotAvailable("Local preview: " + file.name);
-    });
-
-    // video.mp4 availability check + local preview
+    // video.mp4 availability check
     const demoVideo = document.getElementById("demoVideo");
     const demoSource = document.getElementById("demoVideoSource");
     const vidSoon = document.getElementById("vidComingSoon");
     const vidTag = document.getElementById("vidStatusTag");
-    const vidCap = document.getElementById("vidCaption");
-    const localVidInput = document.getElementById("localVidInput");
     let vidCheckTimer = null;
 
-    function showVideoAvailable(srcLabel) {
+    function showVideoAvailable() {
       clearTimeout(vidCheckTimer);
       demoVideo.style.display = "block";
       vidSoon.style.display = "none";
       vidTag.textContent = "READY";
       vidTag.classList.remove("soon");
-      vidCap.textContent = srcLabel || "Showing video.mp4";
     }
 
     function showVideoComingSoon() {
@@ -1072,14 +1013,13 @@ python ultron.py</code></pre>
       vidSoon.style.display = "block";
       vidTag.textContent = "COMING SOON";
       vidTag.classList.add("soon");
-      vidCap.textContent = "video.mp4 not found — showing COMING SOON";
     }
 
     function checkRemoteVideo() {
-      vidTag.textContent = "CHECKING...";
-      vidTag.classList.add("soon");
       demoVideo.style.display = "none";
       vidSoon.style.display = "block";
+      vidTag.textContent = "COMING SOON";
+      vidTag.classList.add("soon");
 
       const bust = (window.location.protocol === "file:" ? "" : "?t=" + Date.now());
       demoSource.src = "video.mp4" + bust;
@@ -1095,22 +1035,11 @@ python ultron.py</code></pre>
 
     demoVideo.addEventListener("loadedmetadata", () => {
       if (demoVideo.videoWidth > 0 || demoVideo.duration > 0) {
-        showVideoAvailable("Showing video.mp4");
+        showVideoAvailable();
       }
     });
     demoVideo.addEventListener("error", showVideoComingSoon);
     demoSource.addEventListener("error", showVideoComingSoon);
-
-    document.getElementById("pickVidBtn").addEventListener("click", () => localVidInput.click());
-    document.getElementById("recheckVidBtn").addEventListener("click", checkRemoteVideo);
-    localVidInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      demoSource.src = url;
-      demoVideo.load();
-      showVideoAvailable("Local preview: " + file.name);
-    });
 
     checkRemoteScreenshot();
     checkRemoteVideo();
@@ -1167,7 +1096,6 @@ python ultron.py</code></pre>
 
       ctx.clearRect(0, 0, w, h);
 
-      // Outer crimson arcs
       ctx.strokeStyle = "#ff1e38";
       ctx.lineWidth = 3;
       for (let i = 0; i < 3; i++) {
@@ -1177,7 +1105,6 @@ python ultron.py</code></pre>
         ctx.stroke();
       }
 
-      // Inner cyan/crimson arcs
       ctx.strokeStyle = "#00e5ff";
       ctx.lineWidth = 2;
       for (let i = 0; i < 4; i++) {
@@ -1187,7 +1114,6 @@ python ultron.py</code></pre>
         ctx.stroke();
       }
 
-      // Radial bars
       const bars = 24;
       for (let i = 0; i < bars; i++) {
         const ang = (i * Math.PI * 2) / bars + phase * 0.25;
@@ -1202,7 +1128,6 @@ python ultron.py</code></pre>
         ctx.stroke();
       }
 
-      // Center core
       const cr = br * (0.45 + energy * 0.12);
       ctx.fillStyle = "#2b060e";
       ctx.strokeStyle = "#ff5468";
