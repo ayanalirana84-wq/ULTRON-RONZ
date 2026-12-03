@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://ayanalirana84-wq.github.io/Ultron/</loc>
+    <loc>https://ultron-ronz.vercel.app/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://ayanalirana84-wq.github.io/Ultron/Screenshot.png</image:loc>
-      <image:title>Ronz Ultron (U.L.T.R.O.N) Windows Neural OS HUD Screenshot</image:title>
+      <image:loc>https://ultron-ronz.vercel.app/Screenshot.png</image:loc>
+      <image:title>U.L.T.R.O.N Windows Neural OS HUD Screenshot</image:title>
     </image:image>
   </url>
 </urlset>
