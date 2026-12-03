@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U.L.T.R.O.N — Windows Neural OS Assistant | Overview</title>
+  <style>
+    :root {
+      --bg-dark: #06070b;
+      --bg-panel: #0c0f17;
+      --bg-card: #101522;
+      --bg-code: #080a10;
+      --crimson: #ff1e38;
+      --crimson-dim: #6e0e1c;
+      --crimson-glow: #ff5468;
+      --cyan: #00e5ff;
+      --amber: #ffb300;
+      --text-main: #e8ecf5;
+      --text-muted: #8a96b2;
+      --border: rgba(255, 30, 56, 0.24);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 75% 18%, rgba(255, 30, 56, 0.13), transparent 42%),
+        radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.07), transparent 36%),
+        var(--bg-dark);
+      color: var(--text-main);
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    code, pre, .mono {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(6, 7, 11, 0.85);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #fff;
+      font-size: 1.05rem;
+    }
+
+    .brand .diamond {
+      color: var(--crimson);
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+      color: #fff;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      border-color: var(--crimson-glow);
+      box-shadow: 0 0 24px rgba(255, 30, 56, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: #e1142c;
+    }
+
+    .btn-secondary {
+      background: var(--bg-panel);
+      border-color: var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 30, 56, 0.12);
+      border: 1px solid var(--border);
+      color: var(--crimson-glow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      line-height: 1.12;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+
+    h1 span {
+      color: var(--crimson-glow);
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+      max-width: 600px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .clone-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 14px;
+      max-width: 600px;
+    }
+
+    .clone-box code {
+      font-size: 0.85rem;
+      color: var(--cyan);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      background: rgba(0, 229, 255, 0.22);
+    }
+
+    /* Reactor Card */
+    .reactor-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .reactor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      padding: 0 4px;
+    }
+
+    .status-pill {
+      background: rgba(0, 229, 255, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    canvas#reactorCanvas {
+      width: 100%;
+      height: 270px;
+      display: block;
+      background: var(--bg-dark);
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .reactor-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.82rem;
+    }
+
+    .voice-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .voice-pill {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .voice-pill.active {
+      background: rgba(255, 30, 56, 0.2);
+      color: #fff;
+      border-color: var(--crimson);
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section {
+      padding: 42px 0;
+    }
+
+    .sec-head {
+      margin-bottom: 22px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.55rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .sec-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Media Showcase (Screenshot.png & video.mp4) */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .media-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .media-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .media-title {
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.98rem;
+    }
+
+    .media-tag {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+    }
+
+    .media-tag.soon {
+      background: rgba(255, 179, 0, 0.14);
+      color: var(--amber);
+      border-color: rgba(255, 179, 0, 0.35);
+    }
+
+    .media-frame {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-frame img,
+    .media-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .coming-soon-box {
+      text-align: center;
+      padding: 24px 18px;
+      max-width: 380px;
+    }
+
+    .coming-soon-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 179, 0, 0.14);
+      border: 1px solid rgba(255, 179, 0, 0.4);
+      color: var(--amber);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .coming-soon-box h3 {
+      color: #fff;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .coming-soon-box p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .media-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .mini-btn {
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stat .num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--crimson-glow);
+    }
+
+    .stat .lbl {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Feature Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--border);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      color: #fff;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Architecture & Setup */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step {
+      display: flex;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: rgba(255, 30, 56, 0.16);
+      border: 1px solid var(--border);
+      color: var(--crimson-glow);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step strong {
+      display: block;
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .step span {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    pre {
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      color: #d7e2f8;
+      margin-top: 10px;
+    }
+
+    /* Commands */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: rgba(255, 30, 56, 0.16);
+      color: #fff;
+      border-color: var(--crimson);
+    }
+
+    .cmd-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .cmd-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cmd-item.hidden {
+      display: none;
+    }
+
+    .cmd-text {
+      font-size: 0.88rem;
+      color: #fff;
+    }
+
+    .cmd-cat {
+      font-size: 0.72rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Safety & Footer */
+    .safety {
+      background: rgba(255, 179, 0, 0.06);
+      border: 1px solid rgba(255, 179, 0, 0.28);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .safety h3 {
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+
+    .safety ul {
+      padding-left: 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .safety li {
+      margin-bottom: 5px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 24px 0 36px;
+      margin-top: 24px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .media-grid,
+      .grid-3,
+      .two-col,
+      .cmd-list {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="diamond">◆</span>
+        <span>U.L.T.R.O.N</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#showcase">Showcase</a>
+        <a href="#features">Features</a>
+        <a href="#setup">Setup</a>
+        <a href="#commands">Commands</a>
+        <a href="#safety">Safety</a>
+      </nav>
+      <a class="btn btn-primary" href="https://github.com/ayanalirana84-wq/Ultron" target="_blank" rel="noopener">
+        View on GitHub
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge"><span class="dot"></span> Windows Neural OS Assistant</div>
+          <h1>Real-Time Voice, Vision & <span>Windows Control</span></h1>
+          <p class="hero-sub">
+            <strong>U.L.T.R.O.N</strong> turns Windows 10/11 into a full-duplex voice- and vision-driven assistant powered by the Google Gemini Multimodal Live API. Built in two self-configuring Python files (<code>setup.py</code> & <code>ultron.py</code>) by <strong>Ayan</strong>.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#setup">Quick Setup Guide</a>
+            <a class="btn btn-secondary" href="#showcase">Screenshot & Demo</a>
+            <a class="btn btn-secondary" href="#commands">Explore Commands</a>
+          </div>
+          <div class="clone-box">
+            <code>git clone https://github.com/ayanalirana84-wq/Ultron.git</code>
+            <button class="copy-btn" onclick="copyText('git clone https://github.com/ayanalirana84-wq/Ultron.git', this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="reactor-card">
+          <div class="reactor-top">
+            <span class="mono">REACTOR HUD PREVIEW</span>
+            <span class="status-pill mono" id="previewStatus">ONLINE // LISTENING</span>
+          </div>
+          <canvas id="reactorCanvas" width="460" height="270"></canvas>
+          <div class="reactor-controls">
+            <div class="voice-pills" id="voicePills">
+              <button class="voice-pill active" data-voice="Charon">Charon</button>
+              <button class="voice-pill" data-voice="Orus">Orus</button>
+              <button class="voice-pill" data-voice="Fenrir">Fenrir</button>
+              <button class="voice-pill" data-voice="Kore">Kore</button>
+              <button class="voice-pill" data-voice="Puck">Puck</button>
+              <button class="voice-pill" data-voice="Aoede">Aoede</button>
+            </div>
+            <button class="copy-btn" id="pulseBtn">Test Voice Pulse</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats">
+          <div class="stat">
+            <div class="num">16k / 24k Hz</div>
+            <div class="lbl">Full-Duplex PCM Audio Stream</div>
+          </div>
+          <div class="stat">
+            <div class="num">20+ Tools</div>
+            <div class="lbl">Windows, Files, Touch & Web</div>
+          </div>
+          <div class="stat">
+            <div class="num">6 Voices</div>
+            <div class="lbl">Live Switchable Neural Voices</div>
+          </div>
+          <div class="stat">
+            <div class="num">2 Core Files</div>
+            <div class="lbl">Auto-Configured Setup & HUD</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Media Showcase: Screenshot.png & video.mp4 with COMING SOON fallback -->
+    <section id="showcase">
+      <div class="container">
+        <div class="sec-head">
+          <h2>HUD Screenshot & Video Demo</h2>
+          <p>Automatically displays <code>Screenshot.png</code> and <code>video.mp4</code> when present in the repository—or shows <strong>COMING SOON</strong> until uploaded.</p>
+        </div>
+
+        <div class="media-grid">
+          <!-- Screenshot Card -->
+          <div class="media-card">
+            <div class="media-header">
+              <span class="media-title mono">Screenshot.png</span>
+              <span class="media-tag soon" id="imgStatusTag">CHECKING...</span>
+            </div>
+            <div class="media-frame" id="imgFrame">
+              <img id="hudScreenshot" src="Screenshot.png" alt="U.L.T.R.O.N HUD Screenshot" style="display:none;" />
+              <div class="coming-soon-box" id="imgComingSoon">
+                <div class="coming-soon-badge">COMING SOON</div>
+                <h3>HUD Screenshot Coming Soon</h3>
+                <p>Upload <code>Screenshot.png</code> to the repository root to display the live interface here automatically.</p>
+              </div>
+            </div>
+            <div class="media-actions">
+              <span id="imgCaption">Looking for Screenshot.png</span>
+              <div style="display:flex;gap:6px;">
+                <input type="file" id="localImgInput" accept="image/*" style="display:none;" />
+                <button class="mini-btn" id="pickImgBtn">Preview Local</button>
+                <button class="mini-btn" id="recheckImgBtn">Recheck</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Demo Card -->
+          <div class="media-card">
+            <div class="media-header">
+              <span class="media-title mono">video.mp4</span>
+              <span class="media-tag soon" id="vidStatusTag">CHECKING...</span>
+            </div>
+            <div class="media-frame" id="vidFrame">
+              <video id="demoVideo" controls playsinline preload="metadata" style="display:none;">
+                <source id="demoVideoSource" src="video.mp4" type="video/mp4" />
+              </video>
+              <div class="coming-soon-box" id="vidComingSoon">
+                <div class="coming-soon-badge">COMING SOON</div>
+                <h3>Video Demo Coming Soon</h3>
+                <p>Upload <code>video.mp4</code> to the repository root to enable the walkthrough player here automatically.</p>
+              </div>
+            </div>
+            <div class="media-actions">
+              <span id="vidCaption">Looking for video.mp4</span>
+              <div style="display:flex;gap:6px;">
+                <input type="file" id="localVidInput" accept="video/mp4,video/*" style="display:none;" />
+                <button class="mini-btn" id="pickVidBtn">Preview Local</button>
+                <button class="mini-btn" id="recheckVidBtn">Recheck</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Core Capabilities</h2>
+          <p>Designed for hands-free desktop control, coding workflows, diagnostics, and persistent recall.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>🎙️ Full-Duplex Voice & Echo Guard</h3>
+            <p>Streams microphone audio at 16kHz and plays 24kHz responses with voice activity detection, barge-in interruption handling, automatic stream recovery, and a toggleable Echo Guard.</p>
+          </div>
+          <div class="card">
+            <h3>👁️ Live Vision & Screen Capture</h3>
+            <p>Streams screen frames at 1 FPS when Live Vision is enabled or captures an on-demand screenshot via <code>see_screen</code> to inspect code, UI windows, or errors.</p>
+          </div>
+          <div class="card">
+            <h3>🧠 Persistent Memory Vault</h3>
+            <p>Stores and recalls facts, preferences, and project notes in <code>ultron_memory.json</code> with a built-in GUI Memory Vault manager to add, inspect, or delete entries.</p>
+          </div>
+          <div class="card">
+            <h3>📁 File, Code & Script Runner</h3>
+            <p>Creates, reads, edits, renames, zips/unzips, locates PC-wide, deletes (Recycle Bin or permanent), and runs <code>.py</code>, <code>.ps1</code>, <code>.bat</code>, <code>.js</code>, or <code>.exe</code> files.</p>
+          </div>
+          <div class="card">
+            <h3>🪟 Apps, Windows & Popups</h3>
+            <p>Discovers Start Menu, Registry, and shortcut apps; launches URLs and <code>ms-settings:</code> pages; manages open windows; and clicks or dismisses Windows popups.</p>
+          </div>
+          <div class="card">
+            <h3>🎛️ Hardware, Touch & Telemetry</h3>
+            <p>Controls volume, brightness, media keys, and power states; injects Win32 touch gestures; runs PowerShell/CMD; and monitors CPU, RAM, disk, battery, GPU, and network.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Installation & Setup</h2>
+          <p>Run <code>setup.py</code> once to install packages, configure your profile and Gemini API key, and generate local launchers.</p>
+        </div>
+        <div class="two-col">
+          <ul class="steps">
+            <li class="step">
+              <div class="step-num">1</div>
+              <div>
+                <strong>Clone & Enter the Repository</strong>
+                <span>Clone from GitHub and switch into the <code>Ultron</code> folder on Windows 10/11 (Python 3.10+).</span>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num">2</div>
+              <div>
+                <strong>Run the Setup Wizard</strong>
+                <span>Installs dependencies, sets your user/developer role, verifies your Gemini API key, picks a Live model & voice, and creates <code>.env</code> and <code>Start_ULTRON.bat</code>.</span>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num">3</div>
+              <div>
+                <strong>Launch U.L.T.R.O.N</strong>
+                <span>Start via <code>python ultron.py</code>, <code>Start_ULTRON.bat</code>, or your Desktop shortcut.</span>
+              </div>
+            </li>
+          </ul>
+
+          <div>
+            <pre><code>git clone https://github.com/ayanalirana84-wq/Ultron.git
+cd Ultron
+python setup.py
+python ultron.py</code></pre>
+            <pre><code># Auto-generated locally on setup/run (do not commit):
+# .env               -> API key, user role, model, voice, echo guard
+# ultron_memory.json -> Persistent neural memory store
+# Start_ULTRON.bat   -> One-click Windows launcher</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="commands">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Example Voice & Text Commands</h2>
+          <p>Filter commands by category and copy any prompt to test.</p>
+        </div>
+        <div class="filters" id="cmdFilters">
+          <button class="filter-btn active" data-cat="all">All</button>
+          <button class="filter-btn" data-cat="hardware">Hardware & Telemetry</button>
+          <button class="filter-btn" data-cat="files">Files & Code</button>
+          <button class="filter-btn" data-cat="apps">Apps & Windows</button>
+          <button class="filter-btn" data-cat="assistant">Memory & Voice</button>
+        </div>
+        <div class="cmd-list" id="cmdList">
+          <div class="cmd-item" data-cat="hardware">
+            <div><span class="cmd-cat">Hardware & Telemetry</span><span class="cmd-text">"Set volume to 45% and check CPU and RAM usage."</span></div>
+            <button class="copy-btn" onclick="copyText('Set volume to 45% and check CPU and RAM usage.', this)">Copy</button>
+          </div>
+          <div class="cmd-item" data-cat="hardware">
+            <div><span class="cmd-cat">Hardware & Telemetry</span><span class="cmd-text">"Set screen brightness to 35% and show battery status."</span></div>
+            <button class="copy-btn" onclick="copyText('Set screen brightness to 35% and show battery status.', this)">Copy</button>
+          </div>
+          <div class="cmd-item" data-cat="files">
+            <div><span class="cmd-cat">Files & Code</span><span class="cmd-text">"Create hello.py on my Desktop that prints system info and run it."</span></div>
+            <button class="copy-btn" onclick="copyText('Create hello.py on my Desktop that prints system info and run it.', this)">Copy</button>
+          </div>
+          <div class="cmd-item" data-cat="files">
+            <div><span class="cmd-cat">Files & Code</span><span class="cmd-text">"Locate all PDF files in my Downloads folder."</span></div>
+            <button class="copy-btn" onclick="copyText('Locate all PDF files in my Downloads folder.', this)">Copy</button>
+          </div>
+          <div class="cmd-item" data-cat="apps">
+            <div><span class="cmd-cat">Apps & Windows</span><span class="cmd-text">"Check if VS Code is installed and open it."</span></div>
+            <button class="copy-btn" onclick="copyText('Check if VS Code is installed and open it.', this)">Copy</button>
+          </div>
+          <div class="cmd-item" data-cat="apps">
+            <div><span class="cmd-cat">Apps & Windows</span><span class="cmd-text">"Dismiss any open popup dialog on the screen."</span></div>
+            <button class="copy-btn" onclick="copyText('Dismiss any open popup dialog on the screen.', this)">Copy</button>
+          </div>
+          <div class="cmd-item" data-cat="assistant">
+            <div><span class="cmd-cat">Memory & Voice</span><span class="cmd-text">"Remember that my preferred voice is Fenrir."</span></div>
+            <button class="copy-btn" onclick="copyText('Remember that my preferred voice is Fenrir.', this)">Copy</button>
+          </div>
+          <div class="cmd-item" data-cat="assistant">
+            <div><span class="cmd-cat">Memory & Voice</span><span class="cmd-text">"Switch your voice to Orus and enable live vision."</span></div>
+            <button class="copy-btn" onclick="copyText('Switch your voice to Orus and enable live vision.', this)">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="container">
+        <div class="safety">
+          <h3>⚠️ Safety & Security Notes</h3>
+          <ul>
+            <li>ULTRON has direct access to system-level actions including PowerShell/CMD, file operations, process termination, input/touch automation, and power commands.</li>
+            <li>Keep your mouse cursor ready to move to a screen corner to trigger <code>pyautogui.FAILSAFE</code> if you need to halt pointer automation quickly.</li>
+            <li>Never upload your generated <code>.env</code> file or <code>ultron_memory.json</code> to a public repository.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%;">
+      <span>◆ <strong>U.L.T.R.O.N</strong> — Created by <strong>Ayan</strong></span>
+      <a href="https://github.com/ayanalirana84-wq/Ultron" target="_blank" rel="noopener">github.com/ayanalirana84-wq/Ultron</a>
+    </div>
+  </footer>
+
+  <script>
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => (btn.textContent = orig), 1400);
+      });
+    }
+
+    // Screenshot.png availability check + local preview
+    const hudImg = document.getElementById("hudScreenshot");
+    const imgSoon = document.getElementById("imgComingSoon");
+    const imgTag = document.getElementById("imgStatusTag");
+    const imgCap = document.getElementById("imgCaption");
+    const localImgInput = document.getElementById("localImgInput");
+
+    function showScreenshotAvailable(srcLabel) {
+      hudImg.style.display = "block";
+      imgSoon.style.display = "none";
+      imgTag.textContent = "LIVE";
+      imgTag.classList.remove("soon");
+      imgCap.textContent = srcLabel || "Showing Screenshot.png";
+    }
+
+    function showScreenshotComingSoon() {
+      hudImg.style.display = "none";
+      hudImg.removeAttribute("src");
+      imgSoon.style.display = "block";
+      imgTag.textContent = "COMING SOON";
+      imgTag.classList.add("soon");
+      imgCap.textContent = "Screenshot.png not found — showing COMING SOON";
+    }
+
+    function checkRemoteScreenshot() {
+      imgTag.textContent = "CHECKING...";
+      imgTag.classList.add("soon");
+      const probe = new Image();
+      const bust = (window.location.protocol === "file:" ? "" : "?t=" + Date.now());
+      probe.onload = () => {
+        hudImg.src = "Screenshot.png" + bust;
+        showScreenshotAvailable("Showing Screenshot.png");
+      };
+      probe.onerror = () => {
+        showScreenshotComingSoon();
+      };
+      probe.src = "Screenshot.png" + bust;
+    }
+
+    document.getElementById("pickImgBtn").addEventListener("click", () => localImgInput.click());
+    document.getElementById("recheckImgBtn").addEventListener("click", checkRemoteScreenshot);
+    localImgInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      hudImg.src = url;
+      showScreenshotAvailable("Local preview: " + file.name);
+    });
+
+    // video.mp4 availability check + local preview
+    const demoVideo = document.getElementById("demoVideo");
+    const demoSource = document.getElementById("demoVideoSource");
+    const vidSoon = document.getElementById("vidComingSoon");
+    const vidTag = document.getElementById("vidStatusTag");
+    const vidCap = document.getElementById("vidCaption");
+    const localVidInput = document.getElementById("localVidInput");
+    let vidCheckTimer = null;
+
+    function showVideoAvailable(srcLabel) {
+      clearTimeout(vidCheckTimer);
+      demoVideo.style.display = "block";
+      vidSoon.style.display = "none";
+      vidTag.textContent = "READY";
+      vidTag.classList.remove("soon");
+      vidCap.textContent = srcLabel || "Showing video.mp4";
+    }
+
+    function showVideoComingSoon() {
+      clearTimeout(vidCheckTimer);
+      demoVideo.pause();
+      demoVideo.style.display = "none";
+      vidSoon.style.display = "block";
+      vidTag.textContent = "COMING SOON";
+      vidTag.classList.add("soon");
+      vidCap.textContent = "video.mp4 not found — showing COMING SOON";
+    }
+
+    function checkRemoteVideo() {
+      vidTag.textContent = "CHECKING...";
+      vidTag.classList.add("soon");
+      demoVideo.style.display = "none";
+      vidSoon.style.display = "block";
+
+      const bust = (window.location.protocol === "file:" ? "" : "?t=" + Date.now());
+      demoSource.src = "video.mp4" + bust;
+      demoVideo.load();
+
+      clearTimeout(vidCheckTimer);
+      vidCheckTimer = setTimeout(() => {
+        if (demoVideo.readyState < 1) {
+          showVideoComingSoon();
+        }
+      }, 2200);
+    }
+
+    demoVideo.addEventListener("loadedmetadata", () => {
+      if (demoVideo.videoWidth > 0 || demoVideo.duration > 0) {
+        showVideoAvailable("Showing video.mp4");
+      }
+    });
+    demoVideo.addEventListener("error", showVideoComingSoon);
+    demoSource.addEventListener("error", showVideoComingSoon);
+
+    document.getElementById("pickVidBtn").addEventListener("click", () => localVidInput.click());
+    document.getElementById("recheckVidBtn").addEventListener("click", checkRemoteVideo);
+    localVidInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      demoSource.src = url;
+      demoVideo.load();
+      showVideoAvailable("Local preview: " + file.name);
+    });
+
+    checkRemoteScreenshot();
+    checkRemoteVideo();
+
+    // Command filter
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const cmdItems = document.querySelectorAll(".cmd-item");
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        cmdItems.forEach((item) => {
+          item.classList.toggle("hidden", cat !== "all" && item.dataset.cat !== cat);
+        });
+      });
+    });
+
+    // Voice selector & reactor animation
+    let activeVoice = "Charon";
+    let energy = 0.25;
+    let phase = 0;
+    const statusEl = document.getElementById("previewStatus");
+
+    document.querySelectorAll(".voice-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".voice-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeVoice = pill.dataset.voice;
+        energy = 0.75;
+      });
+    });
+
+    document.getElementById("pulseBtn").addEventListener("click", () => {
+      energy = 1.0;
+      statusEl.textContent = "SPEAKING // " + activeVoice.toUpperCase();
+      setTimeout(() => {
+        statusEl.textContent = "ONLINE // LISTENING";
+      }, 1500);
+    });
+
+    const canvas = document.getElementById("reactorCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function drawReactor() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const br = Math.min(w, h) * 0.24;
+
+      energy = energy * 0.94 + 0.14 * 0.06;
+      phase += 0.03 + energy * 0.06;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Outer crimson arcs
+      ctx.strokeStyle = "#ff1e38";
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 3; i++) {
+        const start = phase + (i * Math.PI * 2) / 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, br * (1.32 + energy * 0.1), start, start + 0.95);
+        ctx.stroke();
+      }
+
+      // Inner cyan/crimson arcs
+      ctx.strokeStyle = "#00e5ff";
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 4; i++) {
+        const start = -phase * 1.3 + (i * Math.PI) / 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, br * (1.06 + energy * 0.08), start, start + 0.65);
+        ctx.stroke();
+      }
+
+      // Radial bars
+      const bars = 24;
+      for (let i = 0; i < bars; i++) {
+        const ang = (i * Math.PI * 2) / bars + phase * 0.25;
+        const amp = 0.25 + energy * (0.5 + 0.5 * Math.sin(i * 1.6 + phase * 3));
+        const r1 = br * 0.74;
+        const r2 = r1 + br * 0.34 * amp;
+        ctx.strokeStyle = i % 2 === 0 ? "#ff5468" : "#00e5ff";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+        ctx.lineTo(cx + Math.cos(ang) * r2, cy + Math.sin(ang) * r2);
+        ctx.stroke();
+      }
+
+      // Center core
+      const cr = br * (0.45 + energy * 0.12);
+      ctx.fillStyle = "#2b060e";
+      ctx.strokeStyle = "#ff5468";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 13px Consolas, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("ULTRON", cx, cy);
+
+      ctx.fillStyle = "#8a96b2";
+      ctx.font = "11px Consolas, monospace";
+      ctx.fillText("VOICE: " + activeVoice.toUpperCase() + "  //  ENERGY: " + Math.round(energy * 100) + "%", cx, h - 14);
+
+      requestAnimationFrame(drawReactor);
+    }
+
+    drawReactor();
+  </script>
+</body>
+</html>
