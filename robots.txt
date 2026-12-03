@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ayanalirana84-wq.github.io/Ultron/sitemap.xml
